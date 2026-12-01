@@ -1,15 +1,15 @@
 
 # Riietuse nõuandja
-# Programm küsib kasutaja nime, välistemperatuuri ja seda, kas sajab vihma.
+# Programm küsib kasutaja nime, temperatuuri, vihma ja tuule kiirust.
 # Seejärel soovitab programm, mida selga panna.
 
 nimi = input("Sisesta oma nimi: ").strip()
 
-if not nimi.isalpha():  # parandatud: lisatud puuduv koolon
+if not nimi.isalpha():
     print("Nimi peab olema ainult tähtedest!")
     nimi = "sõber"
 
-nimi = nimi.capitalize()  # parandatud: salvestame muudetud nime muutujasse
+nimi = nimi.capitalize()
 
 try:
     temp = int(input("Mitu kraadi on õues? "))
@@ -17,23 +17,32 @@ except ValueError:
     print("Temperatuur peab olema arv! Võtan 0 kraadi.")
     temp = 0
 
-vihm = input("Kas sajab vihma? (jah/ei) ").strip().lower()  # parandatud: lisatud lower(), et vastus oleks väiketähtedega
+vihm = input("Kas sajab vihma? (jah/ei) ").strip().lower()
 
-if temp < -10:  # parandatud: tingimused õiges järjekorras
+try:
+    tuul = float(input("Kui tugev on tuul (m/s)? "))
+except ValueError:
+    print("Tuule kiirus peab olema arv! Võtan 0 m/s.")
+    tuul = 0
+
+if temp < -10:
     riided = "talvejope, müts ja kindad"
 elif temp < 5:
     riided = "soe jope ja müts"
-elif temp < 15:  # parandatud: else if asemel peab olema elif
+elif temp < 15:
     riided = "kerge jope"
 else:
     riided = "T-särk"
 
-if vihm == "jah":  # parandatud: võrdlemiseks kasutame ==, mitte =
-    riided += " ja vihmavari"  # parandatud: lisame vihmavarju olemasolevale riietusele
+if vihm == "jah":
+    riided += " ja vihmavari"
 
-print(f"{nimi}, õues on {temp} kraadi. Pane selga: {riided}.")  # parandatud: lisatud f-string
+if tuul > 10:
+    riided += " ja tuulekindel jope"
 
-if temp >= 25 and vihm != "jah":  # parandatud: kasutame and, et päikesekreemi soovitada kuuma ja vihmavaba ilmaga
+print(f"{nimi}, õues on {temp} kraadi. Pane selga: {riided}.")
+
+if temp >= 25 and vihm != "jah":
     print("Ära unusta päikesekreemi!")
 elif temp <= -20:
     print("Väga külm! Mõtle, kas pead üldse välja minema.")
